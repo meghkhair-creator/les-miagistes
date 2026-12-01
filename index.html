@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les Miagistes</title>
+<meta name="description" content="Les Miagistes – solutions informatiques. Développement, support technique et accompagnement numérique. Toulouse, Montpellier, Bordeaux.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;1,400&family=Outfit:wght@300;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE : cabinet de services informatiques — posé, chaleureux, précis.
+   IDEA : la plaquette imprimée d'une entreprise : rubriques en marge, filets, aplats de couleur pleine page.
+   PICTURE : le monogramme M du logo, les photographies d'équipe (dossier images/), une carte du Sud-Ouest.
+   COLOUR and TYPE : pierre #ECE7DF, papier #F7F4EF, anthracite #212932, ardoise #4A6273, terracotta #BE815A — Schibsted Grotesk / IBM Plex Sans.
+   LAYOUT : grille 12 colonnes, rubrique dans la marge gauche, alternance d'aplats clairs et sombres. */
+
+:root{
+  color-scheme:light;
+  --pierre:#ECE7DF; --papier:#F7F4EF; --sable:#DED6CA;
+  --ink:#212932; --ardoise:#4A6273; --terra:#BE815A; --terra-d:#A86C47;
+  --muted:#5A626B; --line:#D3CBBF; --line-l:#E3DDD3;
+  --titre:"Schibsted Grotesk",system-ui,sans-serif;
+  --texte:"IBM Plex Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none !important}
+html{scroll-padding-top:110px}
+body{margin:0;background:var(--pierre);color:var(--ink);font:16.5px/1.7 var(--texte);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--titre);font-weight:500;line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.015em}
+h1{font-size:clamp(32px,3.5vw,46px);letter-spacing:-.025em}
+h2{font-size:clamp(25px,2.4vw,32px)}
+h3{font-size:20px;letter-spacing:-.01em}
+h4{font-size:16.5px;font-weight:600;letter-spacing:0}
+p{margin:0 0 1em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4.5vw,20px)}
+.sec{padding:clamp(64px,8vw,112px) 0}
+.papier{background:var(--papier)}
+.sombre{background:var(--ink);color:#E8E3DA}
+.ardoise{background:var(--ardoise);color:#F1EEE8}
+.terra{background:var(--terra);color:var(--ink)}
+.sombre p,.ardoise p{color:rgba(241,238,232,.78)}
+.muted{color:var(--muted)}
+.lead{font-size:18.5px;line-height:1.65;color:var(--muted);max-width:56ch}
+
+/* Rubrique : petit intitulé dans la marge gauche, comme dans une plaquette */
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(20px,2.4vw,36px);row-gap:36px}
+.c2{grid-column:var(--s,auto)/span 2}.c3{grid-column:var(--s,auto)/span 3}.c4{grid-column:var(--s,auto)/span 4}.c5{grid-column:var(--s,auto)/span 5}.c6{grid-column:var(--s,auto)/span 6}.c7{grid-column:var(--s,auto)/span 7}.c8{grid-column:var(--s,auto)/span 8}.c9{grid-column:var(--s,auto)/span 9}.c10{grid-column:var(--s,auto)/span 10}
+@media(max-width:880px){.g12>*{grid-column:1/-1 !important}}
+.rub{grid-column:1/span 3;font:500 14px/1.5 var(--titre);color:var(--terra-d);padding-top:9px;border-top:1px solid currentColor;align-self:start}
+.rub small{display:block;font:400 14px var(--texte);color:var(--muted);margin-top:2px}
+.sombre .rub,.ardoise .rub{color:#E2B593}
+.sombre .rub small,.ardoise .rub small{color:rgba(241,238,232,.6)}
+@media(max-width:880px){.rub{max-width:260px}}
+
+/* ---------- Liens et boutons ---------- */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 22px;border:1px solid var(--ink);background:var(--ink);color:#F7F4EF;font:500 15px var(--titre);text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--terra-d);border-color:var(--terra-d)}
+.btn.clair{background:transparent;color:inherit;border-color:currentColor}
+.btn.clair:hover{background:var(--ink);color:#F7F4EF;border-color:var(--ink)}
+.sombre .btn.clair:hover,.ardoise .btn.clair:hover{background:#F7F4EF;color:var(--ink);border-color:#F7F4EF}
+.lien{display:inline-flex;align-items:center;gap:10px;font:500 15px var(--titre);text-decoration:none;padding:6px 0;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .3s}
+.lien:hover{background-size:0 1px;background-position:100% 100%}
+.lien svg{width:16px;height:16px;flex:none}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 30px}
+:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+
+/* ---------- Logo ---------- */
+.logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.logo svg.mark{width:34px;height:auto;flex:none}
+.logo .sep{width:1px;align-self:stretch;background:var(--terra);margin:2px 0}
+.logo .wm{display:flex;flex-direction:column;line-height:1;font-family:"Outfit",var(--titre)}
+.logo .wm span{font-weight:300;font-size:11px;letter-spacing:.12em}
+.logo .wm b{font-weight:700;font-size:19px;letter-spacing:.02em;margin-top:2px}
+
+/* ---------- Bandeau d'information + navigation ---------- */
+.top{position:fixed;inset:0 0 auto;z-index:50}
+.util{background:var(--ink);color:rgba(241,238,232,.75);font-size:13.5px}
+.util .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;height:34px}
+.util a{text-decoration:none;color:#E8E3DA}
+.util a:hover{color:#E2B593}
+.util .sites{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:620px){.util .hrs{display:none}}
+.nav{background:var(--pierre);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:74px}
+.menu{display:flex;align-items:center;gap:30px;margin:0 0 0 auto;padding:0;list-style:none}
+.menu a{font:400 15px var(--titre);text-decoration:none;color:var(--ink);padding:6px 0;position:relative}
+.menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--terra);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.menu a:hover::after,.menu a.active::after{transform:scaleX(1)}
+.menu a.active{color:var(--terra-d)}
+.menu .rh a{background:var(--ink);color:#F7F4EF;padding:10px 18px}
+.menu .rh a::after{display:none}
+.menu .rh a:hover,.menu .rh a.active{background:var(--terra-d);color:#fff}
+.burger{display:none;margin-left:auto;width:46px;height:46px;background:none;border:1px solid var(--line);cursor:pointer;color:var(--ink)}
+@media(max-width:1020px){
+  .burger{display:grid;place-items:center}
+  .menu{position:absolute;top:108px;left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:0;background:var(--pierre);border-bottom:1px solid var(--line);padding:6px max(4.5vw,20px) 22px}
+  .menu.open{display:flex}
+  .menu a{display:block;padding:15px 0;font-size:17px;border-bottom:1px solid var(--line-l)}
+  .menu a::after{display:none}
+  .menu .rh a{margin-top:16px;text-align:center;border:0}
+}
+
+/* ---------- Pages ---------- */
+main{padding-top:108px}
+.page{display:none}
+.page.on{display:block}
+.fade{opacity:0;transform:translateY(10px);transition:opacity .7s ease,transform .7s ease}
+.fade.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}}
+
+/* ---------- Photographies ---------- */
+.ph{position:relative;margin:0;background:var(--sable);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+/* Emplacement affiché tant que la photo n'est pas ajoutée dans images/ */
+.ph.empty{background:#D8CFC2}
+.ph.empty::before{content:"";position:absolute;right:-6%;bottom:-10%;width:52%;aspect-ratio:1;background:var(--mono) center/contain no-repeat;opacity:.13}
+.ph.empty::after{content:attr(data-label);position:absolute;left:20px;bottom:18px;right:40%;font:400 13.5px/1.45 var(--texte);color:#6E6458}
+
+/* ---------- Héros ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(640px,calc(100vh - 108px))}
+.hero-text{display:flex;flex-direction:column;justify-content:center;padding:clamp(48px,6vw,88px) clamp(28px,5vw,72px) clamp(48px,6vw,88px) max(4.5vw,20px);padding-left:max(calc((100vw - 1200px)/2 + 4.5vw),20px)}
+.hero-text .kick{font:500 14px var(--titre);color:var(--terra-d);margin-bottom:22px}
+.hero-text h1{margin-bottom:24px;max-width:15ch}
+.hero-text .lead{margin-bottom:38px;max-width:46ch}
+.hero .ph{height:100%;min-height:380px}
+@media(max-width:880px){.hero{grid-template-columns:1fr}.hero .ph{min-height:0;aspect-ratio:4/3}.hero-text{padding:48px max(4.5vw,20px)}}
+
+/* Bande des trois agences sous le héros */
+.strip{background:var(--ink);color:#E8E3DA}
+.strip .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.strip a{display:block;padding:26px 24px 26px 0;text-decoration:none;transition:color .2s}
+.strip a+a{padding-left:24px;border-left:1px solid rgba(255,255,255,.12)}
+.strip b{display:block;font:500 19px var(--titre);color:#fff}
+.strip span{font-size:14.5px;color:rgba(241,238,232,.65)}
+.strip a:hover b{color:#E2B593}
+@media(max-width:700px){.strip .wrap{grid-template-columns:1fr}.strip a,.strip a+a{padding:18px 0;border-left:0;border-top:1px solid rgba(255,255,255,.12)}.strip a:first-child{border-top:0}}
+
+/* ---------- Présentation ---------- */
+.big-text{font:400 clamp(21px,2vw,26px)/1.5 var(--titre);letter-spacing:-.01em;margin:0 0 26px;color:var(--ink)}
+.big-text em{font-style:normal;color:var(--terra-d)}
+
+/* ---------- Liste des expertises (accueil) ---------- */
+.xp-list{border-top:1px solid rgba(255,255,255,.2)}
+.xp-row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) 40px;gap:24px;align-items:center;padding:30px 0;border-bottom:1px solid rgba(255,255,255,.2);text-decoration:none;transition:padding .3s}
+.xp-row h3{font-size:clamp(20px,2vw,25px);color:#fff}
+.xp-row p{margin:0}
+.xp-row .go{width:40px;height:40px;border:1px solid rgba(255,255,255,.3);border-radius:50%;display:grid;place-items:center;transition:background .25s,border-color .25s}
+.xp-row .go svg{width:16px;height:16px}
+.xp-row:hover{padding-left:12px}
+.xp-row:hover .go{background:var(--terra);border-color:var(--terra)}
+@media(max-width:700px){.xp-row{grid-template-columns:minmax(0,1fr) 40px}.xp-row p{grid-column:1/-1;grid-row:2}}
+
+/* ---------- Agences ---------- */
+.map-box svg{width:100%;height:auto;display:block}
+.ag{padding:24px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:20px}
+.ag:last-of-type{border-bottom:1px solid var(--line)}
+.ag h3{font-size:22px}
+.ag .role{font:500 14px var(--titre);color:var(--terra-d);margin-top:3px}
+.ag p{margin:0;color:var(--muted)}
+@media(max-width:520px){.ag{grid-template-columns:1fr;gap:6px}}
+
+/* ---------- Organisation ---------- */
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.flow>div{padding:26px 28px 0 0}
+.flow>div+div{padding-left:28px;border-left:1px solid var(--line)}
+.flow .city{font:500 21px var(--titre);margin-bottom:4px}
+.flow .verb{font:500 14px var(--titre);color:var(--terra-d);margin-bottom:12px}
+.flow p{color:var(--muted);margin:0}
+.count{font:500 clamp(64px,9vw,120px)/0.9 var(--titre);letter-spacing:-.04em;color:var(--ardoise)}
+@media(max-width:880px){.flow{grid-template-columns:1fr}.flow>div,.flow>div+div{padding:22px 0;border-left:0;border-bottom:1px solid var(--line)}}
+
+/* ---------- Valeurs (aplat ardoise) ---------- */
+.values{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.25)}
+.values>div{padding:26px 22px 0 0}
+.values>div+div{padding-left:22px;border-left:1px solid rgba(255,255,255,.18)}
+.values h4{font:500 18px var(--titre);color:#fff;margin-bottom:8px}
+.values p{font-size:15.5px;margin:0}
+@media(max-width:1000px){.values{grid-template-columns:repeat(2,minmax(0,1fr))}.values>div,.values>div+div{padding:22px 20px 22px 0;border-left:0;border-bottom:1px solid rgba(255,255,255,.18)}}
+@media(max-width:520px){.values{grid-template-columns:1fr}}
+
+/* ---------- Appel à contacter (aplat terracotta) ---------- */
+.call{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:center}
+.call h2{color:var(--ink)}
+.call p{color:rgba(33,41,50,.8);margin:14px 0 0;max-width:48ch}
+.call .actions{justify-content:flex-end}
+.terra .btn:hover{background:#F7F4EF;color:var(--ink);border-color:#F7F4EF}
+@media(max-width:880px){.call{grid-template-columns:1fr}.call .actions{justify-content:flex-start}}
+
+/* ---------- En-têtes des pages intérieures ---------- */
+.ph-head{padding:clamp(44px,5vw,72px) 0 clamp(44px,5vw,72px);border-bottom:1px solid var(--line)}
+.crumb{font-size:14px;color:var(--muted);margin-bottom:26px}
+.crumb a{text-decoration:none;color:var(--muted)}
+.crumb a:hover{color:var(--terra-d)}
+.ph-head .g12{align-items:end}
+
+/* ---------- Expertises (page) ---------- */
+.points{list-style:none;padding:0;margin:22px 0 0}
+.points li{padding:12px 0 12px 24px;border-top:1px solid var(--line);position:relative}
+.points li:last-child{border-bottom:1px solid var(--line)}
+.points li::before{content:"";position:absolute;left:0;top:24px;width:10px;height:1px;background:var(--terra)}
+.sombre .points li{border-color:rgba(255,255,255,.18)}
+.xp-who{font:500 14px var(--titre);color:var(--terra-d);margin-bottom:14px}
+.sombre .xp-who{color:#E2B593}
+.sombre h2{color:#fff}
+
+/* ---------- Page agences ---------- */
+.hq{background:var(--ink);color:#E8E3DA;padding:clamp(28px,4vw,48px)}
+.hq h3{font-size:30px;color:#fff;margin:6px 0 10px}
+.hq p{color:rgba(241,238,232,.75);margin:0}
+.svc{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+.svc li{border:1px solid rgba(255,255,255,.22);padding:5px 12px;font-size:14.5px}
+.branch{padding:26px 0;border-top:2px solid var(--ink)}
+.branch h3{font-size:24px;margin:4px 0 0}
+.branch dl{margin:18px 0 0;display:grid;gap:14px}
+.branch dt{font:500 14px var(--titre);color:var(--ardoise)}
+.branch dd{margin:2px 0 0;color:var(--muted)}
+
+/* ---------- Horaires ---------- */
+.hours{margin:14px 0 0;padding:0;list-style:none}
+.hours li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.hours li:last-child{border-bottom:1px solid var(--line)}
+.hours b{font-weight:500;white-space:nowrap}
+
+/* ---------- Espace RH ---------- */
+.bot-area{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:900px){.bot-area{grid-template-columns:1fr}}
+.bot-id{display:flex;align-items:center;gap:14px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:26px 0}
+.bot-id .av{width:46px;height:46px;background:var(--ink);display:grid;place-items:center;flex:none}
+.bot-id .av svg{width:24px}
+.bot-id b{display:block;font:500 17px var(--titre)}
+.bot-id span{font-size:14px;color:var(--muted)}
+/* Conteneur du chatbot Botpress */
+#bp-webchat{position:relative;min-height:640px;background:var(--papier);border:1px solid var(--line);box-shadow:0 1px 0 var(--line),0 24px 48px -32px rgba(33,41,50,.35)}
+.bp-head{display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line);background:var(--ink);color:#fff;font:500 15px var(--titre)}
+.bp-head i{width:8px;height:8px;border-radius:50%;background:#8FBF8A}
+.bp-wait{padding:clamp(28px,5vw,60px);display:grid;gap:10px;align-content:center;min-height:580px}
+.bp-wait h3{font-size:21px}
+.bp-wait p{color:var(--muted);max-width:46ch;margin:0}
+.bp-wait code{font-size:14px;background:var(--pierre);padding:2px 8px;border:1px solid var(--line)}
+.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,64px)}
+.topic{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:16px;padding:22px 0;border-top:1px solid var(--line)}
+.topic p{margin:0;color:var(--muted)}
+@media(max-width:900px){.topics{grid-template-columns:1fr}}
+@media(max-width:520px){.topic{grid-template-columns:1fr;gap:4px}}
+.notice{margin-top:40px;padding:18px 22px;background:var(--pierre);border-left:2px solid var(--ardoise);font-size:15.5px;color:var(--muted)}
+
+/* ---------- Espace collaborateur (connexion simulée) ---------- */
+.demo{display:grid;gap:4px;margin-top:28px;padding:18px 20px;background:var(--papier);border-left:2px solid var(--terra);font-size:15.5px}
+.demo b{font:500 15px var(--titre)}
+.demo code,.small-note code{font-size:14px;background:var(--pierre);padding:1px 6px}
+.demo .lien{background-color:transparent;color:var(--ink);justify-self:start;font-size:15px}
+.auth-box{background:var(--papier);border:1px solid var(--line);padding:clamp(22px,3vw,36px)}
+.tabs{display:flex;gap:28px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.tabs button{background:none;border:0;padding:0 0 12px;font:500 16px var(--titre);color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;min-height:44px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--terra)}
+select{font:16.5px var(--texte);color:var(--ink);background:var(--papier);border:1px solid var(--line);border-radius:0;padding:12px 14px;min-height:50px}
+select:focus{outline:none;border-color:var(--ink)}
+.small-note{font-size:14px;color:var(--muted);margin:22px 0 0}
+.dash-head{display:flex;flex-wrap:wrap;align-items:center;gap:18px 22px;padding-bottom:28px;border-bottom:1px solid var(--ink)}
+.avatar{width:64px;height:64px;background:var(--ardoise);color:#fff;display:grid;place-items:center;font:500 22px var(--titre);flex:none}
+.dash-actions{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
+.dash{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+.dash>div{padding:24px 24px 24px 0;border-bottom:1px solid var(--line)}
+.dash>div:not(:nth-child(3n+1)){padding-left:24px;border-left:1px solid var(--line)}
+.dash dt{font:500 14px var(--titre);color:var(--ardoise);margin-bottom:6px}
+.dash dd{margin:0;font:400 20px/1.35 var(--titre)}
+.dash dd small{display:block;font:400 15px var(--texte);color:var(--muted);margin-top:4px}
+.del{margin-top:26px;background:none;border:0;padding:8px 0;font:400 14px var(--texte);color:var(--muted);text-decoration:underline;cursor:pointer}
+.del:hover{color:#A6452E}
+@media(max-width:880px){.dash{grid-template-columns:repeat(2,minmax(0,1fr))}.dash>div,.dash>div:not(:nth-child(3n+1)){padding:20px 16px 20px 0;border-left:0}.dash-actions{margin-left:0}}
+@media(max-width:520px){.dash{grid-template-columns:1fr}}
+
+/* ---------- Fondateurs ---------- */
+.founders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.founders>div{padding:28px 24px 0 0}
+.founders>div+div{padding-left:24px;border-left:1px solid var(--line)}
+.founders .ini{width:56px;height:56px;display:grid;place-items:center;background:var(--ink);color:#F7F4EF;font:500 19px var(--titre);margin-bottom:20px}
+.founders>div:nth-child(2) .ini{background:var(--ardoise)}
+.founders>div:nth-child(3) .ini{background:var(--terra)}
+.founders>div:nth-child(4) .ini{background:#6B5A4C}
+.founders h3{font-size:20px;margin-bottom:6px}
+.founders .role{font:500 14.5px var(--titre);color:var(--terra-d);margin-bottom:10px}
+.founders p{color:var(--muted);font-size:15.5px;margin:0}
+@media(max-width:1000px){.founders{grid-template-columns:repeat(2,minmax(0,1fr))}.founders>div,.founders>div+div{padding:24px 20px 24px 0;border-left:0;border-bottom:1px solid var(--line)}}
+@media(max-width:520px){.founders{grid-template-columns:1fr}}
+
+/* ---------- Contact ---------- */
+form{display:grid;gap:22px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media(max-width:560px){.row2{grid-template-columns:1fr}}
+label{display:grid;gap:8px;font:500 14px var(--titre)}
+input,textarea{font:16.5px var(--texte);color:var(--ink);background:var(--papier);border:1px solid var(--line);border-radius:0;padding:12px 14px;min-height:50px;transition:border-color .2s,background .2s}
+textarea{min-height:170px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--ink);background:#fff}
+.invalid{border-color:#A6452E}
+.err{font:400 14px var(--texte);color:#A6452E}
+.err:empty{display:none}
+.form-msg{display:none;padding:16px 18px;border-left:2px solid var(--terra);background:var(--papier);font-size:15.5px}
+.form-msg.show{display:block}
+
+/* ---------- Pied de page ---------- */
+footer{background:var(--ink);color:rgba(241,238,232,.7);padding:72px 0 28px;font-size:15.5px}
+footer .logo{color:#F7F4EF;margin-bottom:6px}
+footer .tag{font-family:"Outfit",sans-serif;font-size:11px;letter-spacing:.2em;color:#93A3AE;margin:10px 0 18px}
+footer h4{color:#fff;font:500 15px var(--titre);margin-bottom:14px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+footer a{text-decoration:none;color:rgba(241,238,232,.7)}
+footer a:hover{color:#E2B593}
+.foot-end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);font-size:13.5px}
+.foot-end .edu{color:#E2B593}
+@media(max-width:880px){footer .g12{grid-template-columns:repeat(2,minmax(0,1fr))}footer .g12>*{grid-column:auto !important}footer .g12>:first-child{grid-column:1/-1 !important}}
+@media(max-width:480px){footer .g12{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- Monogramme du logo, réutilisé partout -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="m-dark"><polygon points="147,373 275,460 395,373 395,435 275,517 193,458 193,572 147,603"/></g>
+    <g id="m-terra"><polygon points="282,533 395,453 395,610 357,584 357,540 282,590"/></g>
+  </defs>
+</svg>
+
+<!-- =================== EN-TÊTE =================== -->
+<header class="top">
+  <div class="util">
+    <div class="wrap">
+      <span class="sites">Toulouse · Montpellier · Bordeaux</span>
+      <span class="hrs">Du lundi au vendredi, 09h00 – 12h30 et 13h30 – 17h00</span>
+    </div>
+  </div>
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <div class="wrap">
+      <a class="logo" href="#accueil" aria-label="Les Miagistes – accueil">
+        <svg class="mark" viewBox="140 365 262 250"><use href="#m-dark" fill="currentColor"/><use href="#m-terra" fill="#BE815A"/></svg>
+        <span class="sep"></span>
+        <span class="wm"><span>LES</span><b>MIAGISTES</b></span>
+      </a>
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+      <ul class="menu" id="menu">
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#expertises">Expertises</a></li>
+        <li><a href="#agences">Nos agences</a></li>
+        <li><a href="#a-propos">À propos</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li class="rh"><a href="#espace-rh" id="nav-rh">Espace RH</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<!-- ============================================================
+     PAGE 1 : ACCUEIL
+     ============================================================ -->
+<section class="page" id="page-accueil">
+
+  <div class="hero">
+    <div class="hero-text fade">
+      <div class="kick">Solutions informatiques depuis Toulouse</div>
+      <h1>Le numérique au service de vos ambitions.</h1>
+      <p class="lead">Les Miagistes accompagnent les entreprises dans leurs projets informatiques, du développement de solutions numériques à l'assistance technique.</p>
+      <div class="actions">
+        <a class="btn" href="#expertises">Découvrir nos expertises</a>
+        <a class="lien" href="#contact">Contacter notre équipe</a>
+      </div>
+    </div>
+    <figure class="ph" data-label="Photographie : équipe informatique au travail dans des bureaux modernes">
+      <img src="https://images.pexels.com/photos/3184663/pexels-photo-3184663.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Une équipe informatique travaillant ensemble dans des bureaux modernes">
+    </figure>
+  </div>
+
+  <div class="strip">
+    <div class="wrap">
+      <a href="#agences"><b>Toulouse</b><span>Siège principal</span></a>
+      <a href="#agences"><b>Montpellier</b><span>Agence de développement</span></a>
+      <a href="#agences"><b>Bordeaux</b><span>Agence support</span></a>
+    </div>
+  </div>
+
+  <!-- Présentation -->
+  <div class="sec papier">
+    <div class="wrap g12">
+      <div class="rub fade">L'entreprise</div>
+      <div class="c8 fade" style="--s:5">
+        <p class="big-text">Les Miagistes est une entreprise spécialisée dans les services informatiques et <em>l'accompagnement des professionnels</em> dans leurs projets numériques.</p>
+        <p class="muted" style="max-width:62ch">Elle intervient dans plusieurs domaines : développement informatique, assistance technique, support client et accompagnement des organisations. L'entreprise est organisée autour de trois agences complémentaires.</p>
+        <a class="lien" href="#a-propos">Découvrir notre histoire</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Expertises : aplat sombre, liste en lignes -->
+  <div class="sec sombre">
+    <div class="wrap g12">
+      <div class="rub fade">Nos expertises<small>Trois métiers</small></div>
+      <div class="c8 fade" style="--s:5">
+        <h2 style="color:#fff;margin-bottom:40px">Du développement de vos outils à l'assistance au quotidien.</h2>
+        <div class="xp-list">
+          <a class="xp-row" href="#expertises"><h3>Développement informatique</h3><p>Conception de solutions, d'applications et d'outils numériques.</p><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <a class="xp-row" href="#expertises"><h3>Support technique et assistance</h3><p>Assistance aux clients, diagnostic et résolution des problèmes.</p><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <a class="xp-row" href="#expertises"><h3>Accompagnement numérique</h3><p>Conseil, suivi des besoins et amélioration des outils et processus.</p><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Agences -->
+  <div class="sec">
+    <div class="wrap g12">
+      <div class="rub fade">Nos trois agences</div>
+      <div class="c4 fade" style="--s:5"><div class="map-box" data-map></div></div>
+      <div class="c4 fade" style="--s:9">
+        <h2 style="margin-bottom:26px">Un siège à Toulouse, deux agences spécialisées.</h2>
+        <div class="ag" style="grid-template-columns:1fr;gap:4px"><div><h3>Toulouse</h3><div class="role">Siège principal</div></div><p>Direction, ressources humaines, administration, ventes et comptabilité.</p></div>
+        <div class="ag" style="grid-template-columns:1fr;gap:4px"><div><h3>Montpellier</h3><div class="role">Développement informatique</div></div><p>Réalisation et suivi des projets informatiques.</p></div>
+        <div class="ag" style="grid-template-columns:1fr;gap:4px"><div><h3>Bordeaux</h3><div class="role">Support technique</div></div><p>Assistance aux clients et résolution des difficultés techniques.</p></div>
+        <div style="margin-top:26px"><a class="lien" href="#agences">Découvrir nos agences</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Organisation -->
+  <div class="sec papier">
+    <div class="wrap g12">
+      <div class="rub fade">Notre organisation</div>
+      <div class="c3 fade" style="--s:5"><div class="count">20</div><p class="muted" style="margin-top:10px">collaborateurs répartis entre trois agences</p></div>
+      <div class="c5 fade" style="--s:8;align-self:end"><h2>Une organisation fondée sur la collaboration entre les équipes.</h2></div>
+      <div class="c8 fade" style="--s:5">
+        <div class="flow">
+          <div><div class="city">Toulouse</div><div class="verb">coordonne</div><p>Le siège réunit la direction et les fonctions support.</p></div>
+          <div><div class="city">Montpellier</div><div class="verb">réalise</div><p>L'agence conçoit et suit les projets informatiques.</p></div>
+          <div><div class="city">Bordeaux</div><div class="verb">accompagne</div><p>L'agence assiste les clients au quotidien.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Valeurs : aplat ardoise -->
+  <div class="sec ardoise">
+    <div class="wrap g12">
+      <div class="rub fade">Nos valeurs</div>
+      <div class="c8 fade" style="--s:5"><h2 style="color:#fff;margin-bottom:40px">Cinq principes qui guident notre travail.</h2></div>
+      <div class="fade" style="grid-column:1/-1"><div class="values" data-values></div></div>
+    </div>
+  </div>
+
+  <!-- Appel à contacter : aplat terracotta -->
+  <div class="sec terra" style="padding:clamp(52px,6vw,80px) 0">
+    <div class="wrap call fade">
+      <div><h2>Un projet informatique à nous confier ?</h2><p>Présentez-nous votre besoin : nous vous orientons vers l'équipe la plus adaptée.</p></div>
+      <div class="actions"><a class="btn" href="#contact">Contacter notre équipe</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PAGE 2 : EXPERTISES
+     ============================================================ -->
+<section class="page" id="page-expertises">
+  <div class="ph-head">
+    <div class="wrap">
+      <div class="crumb"><a href="#accueil">Accueil</a> / Expertises</div>
+      <div class="g12">
+        <div class="c7 fade"><h1>Des compétences complémentaires au service de vos projets.</h1></div>
+        <div class="c4 fade" style="--s:9"><p class="muted" style="margin:0">Trois équipes, trois métiers, une même exigence de qualité de service.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Développement : photo à gauche -->
+  <div class="sec papier">
+    <div class="wrap g12" style="align-items:center">
+      <div class="c7 fade"><figure class="ph" style="aspect-ratio:4/3" data-label="Photographie : développeurs travaillant sur un projet"><img src="https://images.pexels.com/photos/3861958/pexels-photo-3861958.jpeg?auto=compress&cs=tinysrgb&w=1600" loading="lazy" alt="Développeurs travaillant sur un projet informatique"></figure></div>
+      <div class="c4 fade" style="--s:9">
+        <div class="xp-who">Agence de Montpellier</div>
+        <h2 style="margin-bottom:16px">Développement informatique</h2>
+        <p class="muted">Des solutions conçues pour répondre aux usages réels de vos équipes.</p>
+        <ul class="points"><li>Conception et développement de solutions informatiques.</li><li>Création d'applications et d'outils numériques.</li><li>Accompagnement des projets de développement.</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Support : aplat sombre, photo verticale à droite -->
+  <div class="sec sombre">
+    <div class="wrap g12" style="align-items:start">
+      <div class="c5 fade">
+        <div class="xp-who">Agence de Bordeaux</div>
+        <h2 style="margin-bottom:16px">Support technique et assistance</h2>
+        <p style="font-size:18px">Une assistance attentive pour que vos utilisateurs puissent travailler sereinement.</p>
+        <ul class="points"><li>Assistance technique aux clients.</li><li>Diagnostic et résolution des problèmes informatiques.</li><li>Accompagnement des utilisateurs.</li></ul>
+      </div>
+      <div class="c5 fade" style="--s:8"><figure class="ph" style="aspect-ratio:4/5" data-label="Photographie : technicien support en échange avec un client"><img src="https://images.unsplash.com/photo-1712159018726-4564d92f3ec2?fm=jpg&q=70&w=1400&auto=format&fit=crop" loading="lazy" alt="Technicien support en échange avec un client"></figure></div>
+    </div>
+  </div>
+
+  <!-- Accompagnement : photo panoramique -->
+  <div class="sec">
+    <div class="wrap">
+      <figure class="ph fade" style="aspect-ratio:21/8" data-label="Photographie : réunion de conseil avec un client"><img src="https://images.pexels.com/photos/3182779/pexels-photo-3182779.jpeg?auto=compress&cs=tinysrgb&w=1600" loading="lazy" alt="Réunion de conseil avec un client"></figure>
+      <div class="g12 fade" style="margin-top:44px">
+        <div class="c5"><div class="xp-who">Toutes nos équipes</div><h2>Accompagnement numérique</h2></div>
+        <div class="c6" style="--s:7">
+          <p class="muted">Un regard extérieur pour faire évoluer vos outils et vos façons de travailler.</p>
+          <ul class="points"><li>Conseil et accompagnement des professionnels.</li><li>Suivi des besoins informatiques.</li><li>Amélioration des outils et processus numériques.</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec terra" style="padding:clamp(52px,6vw,80px) 0">
+    <div class="wrap call fade">
+      <div><h2>Besoin d'un accompagnement ?</h2><p>Décrivez votre projet, nous revenons vers vous avec l'expertise adaptée.</p></div>
+      <div class="actions"><a class="btn" href="#contact">Contacter notre équipe</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PAGE 3 : NOS AGENCES
+     ============================================================ -->
+<section class="page" id="page-agences">
+  <div class="ph-head">
+    <div class="wrap">
+      <div class="crumb"><a href="#accueil">Accueil</a> / Nos agences</div>
+      <div class="g12"><div class="c7 fade"><h1>Trois implantations dans le Sud-Ouest, une seule équipe.</h1></div></div>
+    </div>
+  </div>
+
+  <div class="sec papier">
+    <div class="wrap g12" style="align-items:start">
+      <div class="c7 fade">
+        <div class="hq">
+          <div class="xp-who" style="color:#E2B593;margin:0">Siège principal</div>
+          <h3>Toulouse</h3>
+          <p>Le siège de l'entreprise réunit les fonctions de pilotage et d'administration.</p>
+          <ul class="svc"><li>Direction</li><li>Ressources humaines</li><li>Administration</li><li>Ventes</li><li>Comptabilité</li></ul>
+        </div>
+        <div class="g12" style="margin-top:44px;row-gap:0">
+          <div class="c6 branch">
+            <div class="xp-who" style="margin:0">Agence de développement</div>
+            <h3>Montpellier</h3>
+            <dl><div><dt>Spécialité</dt><dd>Développement informatique.</dd></div><div><dt>Activité</dt><dd>Réalisation et suivi des projets informatiques.</dd></div></dl>
+          </div>
+          <div class="c6 branch">
+            <div class="xp-who" style="margin:0">Agence support</div>
+            <h3>Bordeaux</h3>
+            <dl><div><dt>Spécialité</dt><dd>Support technique et assistance aux clients.</dd></div><div><dt>Activité</dt><dd>Accompagnement des clients et résolution des difficultés techniques.</dd></div></dl>
+          </div>
+        </div>
+      </div>
+      <div class="c4 fade" style="--s:9">
+        <div class="map-box" data-map></div>
+        <h4 style="margin-top:32px">Horaires communs aux trois agences</h4>
+        <ul class="hours"><li><span>Lundi au vendredi</span><b>09h00 – 12h30</b></li><li><span>Lundi au vendredi</span><b>13h30 – 17h00</b></li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PAGE 4 : À PROPOS
+     ============================================================ -->
+<section class="page" id="page-a-propos">
+  <div class="ph-head">
+    <div class="wrap">
+      <div class="crumb"><a href="#accueil">Accueil</a> / À propos</div>
+      <div class="g12"><div class="c7 fade"><h1>Une entreprise construite sur la collaboration.</h1></div></div>
+    </div>
+  </div>
+
+  <div class="sec papier">
+    <div class="wrap g12" style="align-items:start">
+      <div class="c6 fade"><figure class="ph" style="aspect-ratio:3/2" data-label="Photographie : collaborateurs échangeant autour d'un projet"><img src="https://images.pexels.com/photos/3184319/pexels-photo-3184319.jpeg?auto=compress&cs=tinysrgb&w=1600" loading="lazy" alt="Collaborateurs échangeant autour d'un projet"></figure></div>
+      <div class="c5 fade" style="--s:8">
+        <h2 style="margin-bottom:20px">Notre histoire</h2>
+        <p class="muted">Les Miagistes est une entreprise de services informatiques fondée par quatre associés : Khair MEGHNINI, Laid FACI, Ayman FELIOUNE et M'Hamed KEBAILI. Leur ambition commune : accompagner les professionnels dans leurs projets numériques.</p>
+        <p class="muted">Son siège principal est installé à Toulouse. Deux agences complémentaires, à Montpellier et à Bordeaux, prennent en charge le développement informatique et le support technique.</p>
+        <p class="muted">Vingt collaborateurs travaillent ensemble, d'une agence à l'autre, pour assurer la continuité des projets.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Les fondateurs -->
+  <div class="sec">
+    <div class="wrap g12">
+      <div class="rub fade">Les fondateurs</div>
+      <div class="c8 fade" style="--s:5"><h2 style="margin-bottom:40px">Quatre associés, un projet commun.</h2></div>
+      <div class="fade" style="grid-column:1/-1"><div class="founders" data-founders></div></div>
+    </div>
+  </div>
+
+  <div class="sec papier">
+    <div class="wrap g12">
+      <div class="rub fade">Notre organisation</div>
+      <div class="c8 fade" style="--s:5">
+        <h2 style="margin-bottom:36px">Une organisation reposant sur la collaboration entre les équipes.</h2>
+        <div class="flow">
+          <div><div class="city">Toulouse</div><div class="verb">Siège principal</div><p>Direction, ressources humaines, administration, ventes et comptabilité.</p></div>
+          <div><div class="city">Montpellier</div><div class="verb">Développement</div><p>Réalisation et suivi des projets informatiques.</p></div>
+          <div><div class="city">Bordeaux</div><div class="verb">Support</div><p>Support technique et assistance aux clients.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec ardoise">
+    <div class="wrap g12">
+      <div class="rub fade">Nos valeurs</div>
+      <div class="c8 fade" style="--s:5"><h2 style="color:#fff;margin-bottom:40px">Ce qui nous rassemble.</h2></div>
+      <div class="fade" style="grid-column:1/-1"><div class="values" data-values></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PAGE 5 : ESPACE RH
+     ============================================================ -->
+<section class="page" id="page-espace-rh">
+  <div class="ph-head">
+    <div class="wrap">
+      <div class="crumb"><a href="#accueil">Accueil</a> / Espace RH</div>
+      <div class="g12" style="align-items:center">
+        <div class="c5 fade">
+          <h1 style="margin-bottom:22px">Bienvenue chez Les Miagistes !</h1>
+          <p class="muted" style="margin:0">Nous accordons une importance particulière à l'accueil et à l'accompagnement de nos collaborateurs. Notre équipe RH accompagne chaque salarié dans ses démarches administratives et son intégration au sein de l'entreprise.</p>
+        </div>
+        <div class="c6 fade" style="--s:7"><figure class="ph" style="aspect-ratio:3/2" data-label="Photographie : accueil d'un nouveau collaborateur"><img src="https://images.pexels.com/photos/6147015/pexels-photo-6147015.jpeg?auto=compress&cs=tinysrgb&w=1600" loading="lazy" alt="Accueil d'un nouveau collaborateur"></figure></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================
+       ESPACE COLLABORATEUR (connexion simulée)
+       Les comptes sont enregistrés uniquement dans le navigateur
+       (localStorage). Aucune donnée n'est envoyée à un serveur.
+       ========================================================== -->
+  <div class="sec" id="compte">
+    <div class="wrap">
+
+      <!-- Vue « déconnecté » -->
+      <div id="auth-out" class="g12" style="align-items:start">
+        <div class="c5 fade">
+          <div class="xp-who">Espace collaborateur</div>
+          <h2 style="margin-bottom:18px">Accédez à vos informations personnelles.</h2>
+          <p class="muted">Connectez-vous pour retrouver votre poste, votre agence, votre date d'arrivée et votre ancienneté.</p>
+          <div class="demo">
+            <b>Compte de démonstration</b>
+            <span>E-mail : <code>camille.demo@exemple.fr</code></span>
+            <span>Mot de passe : <code>Demo2026</code></span>
+            <button class="lien" type="button" id="demo-btn" style="border:0;cursor:pointer;margin-top:6px">Se connecter avec ce compte</button>
+          </div>
+        </div>
+        <div class="c6 fade" style="--s:7">
+          <div class="auth-box">
+            <div class="tabs" role="tablist">
+              <button type="button" role="tab" id="tab-login" aria-selected="true">Se connecter</button>
+              <button type="button" role="tab" id="tab-signup" aria-selected="false">Créer un compte</button>
+            </div>
+
+            <form id="login-form" novalidate>
+              <label>Adresse e-mail<input id="l-email" type="email" autocomplete="username"></label>
+              <label>Mot de passe<input id="l-pass" type="password" autocomplete="current-password"></label>
+              <span class="err" id="login-err"></span>
+              <div><button class="btn" type="submit">Se connecter</button></div>
+            </form>
+
+            <form id="signup-form" novalidate hidden>
+              <div class="row2">
+                <label>Prénom<input id="s-prenom" autocomplete="given-name"></label>
+                <label>Nom<input id="s-nom" autocomplete="family-name"></label>
+              </div>
+              <label>Adresse e-mail<input id="s-email" type="email" autocomplete="email"></label>
+              <div class="row2">
+                <label>Service<select id="s-service"></select></label>
+                <label>Intitulé du poste<input id="s-poste" placeholder="Ex. : Développeur"></label>
+              </div>
+              <div class="row2">
+                <label>Agence<select id="s-agence"></select></label>
+                <label>Date d'arrivée<input id="s-date" type="date"></label>
+              </div>
+              <div class="row2">
+                <label>Mot de passe<input id="s-pass" type="password" autocomplete="new-password"></label>
+                <label>Confirmation<input id="s-pass2" type="password" autocomplete="new-password"></label>
+              </div>
+              <span class="err" id="signup-err"></span>
+              <div><button class="btn" type="submit">Créer mon compte</button></div>
+            </form>
+            <p class="small-note">Simulation pédagogique : les comptes sont enregistrés uniquement dans ce navigateur. N'utilisez pas un vrai mot de passe.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vue « connecté » -->
+      <div id="auth-in" hidden>
+        <div class="dash-head">
+          <div class="avatar" id="d-initiales"></div>
+          <div>
+            <div class="xp-who" style="margin:0">Mon espace collaborateur</div>
+            <h2 id="d-bonjour"></h2>
+          </div>
+          <div class="dash-actions">
+            <a class="lien" href="#chatbot">Poser une question à l'assistant</a>
+            <button class="btn clair" type="button" id="logout-btn">Se déconnecter</button>
+          </div>
+        </div>
+        <dl class="dash" id="d-infos"></dl>
+        <p class="small-note" id="d-demo" hidden>Compte de démonstration : informations fictives.</p>
+        <button class="del" type="button" id="delete-btn">Supprimer mon compte de ce navigateur</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Assistant RH Onboarding -->
+  <div class="sec papier" id="chatbot">
+    <div class="wrap bot-area">
+      <div class="fade">
+        <div class="xp-who">Assistant virtuel</div>
+        <h2 style="margin-bottom:18px">Une question sur votre arrivée, vos démarches ou la vie dans l'entreprise ?</h2>
+        <p class="muted">Notre assistant RH est là pour vous accompagner.</p>
+        <div class="bot-id">
+          <div class="av"><svg viewBox="140 365 262 250"><use href="#m-dark" fill="#F7F4EF"/><use href="#m-terra" fill="#BE815A"/></svg></div>
+          <div><b>RH Onboarding</b><span>Assistant de l'équipe RH</span></div>
+        </div>
+        <p class="muted" style="font-size:15.5px">Le service RH est basé au siège de Toulouse. Il reste votre interlocuteur pour toute demande personnelle.</p>
+      </div>
+
+      <!-- ==========================================================
+           EMPLACEMENT DU CHATBOT BOTPRESS « RH Onboarding »
+           1. Dans Botpress Studio, récupérez le code d'intégration du Webchat.
+           2. Collez-le en bas de cette page, juste avant </body>.
+           3. Configurez-le pour s'afficher dans ce conteneur : id="bp-webchat"
+           4. Supprimez ensuite les blocs .bp-head et .bp-wait ci-dessous.
+           ========================================================== -->
+      <div id="bp-webchat" class="fade">
+        <div class="bp-head"><i></i>RH Onboarding</div>
+        <div class="bp-wait">
+          <h3>L'assistant arrive bientôt ici.</h3>
+          <p>Cet espace accueillera l'assistant Botpress de l'équipe RH.</p>
+          <p style="font-size:14.5px">Conteneur prévu : <code>#bp-webchat</code></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Informations d'intégration -->
+  <div class="sec">
+    <div class="wrap">
+      <div class="g12" style="margin-bottom:40px">
+        <div class="c6 fade"><h2>Les informations utiles pour bien démarrer.</h2></div>
+        <div class="c5 fade" style="--s:8;align-self:end"><p class="muted" style="margin:0">Ces sujets sont traités avec vous par l'équipe RH. L'assistant RH Onboarding peut aussi vous orienter.</p></div>
+      </div>
+      <div class="topics fade" data-topics></div>
+      <p class="notice fade">Les données individuelles des salariés (contrats, rémunérations, dates d'embauche, informations personnelles, identifiants) ne sont jamais affichées sur ce site. Elles restent accessibles uniquement dans l'environnement interne autorisé. L'espace collaborateur de ce site est une simulation : les comptes restent dans votre navigateur.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PAGE 6 : CONTACT
+     ============================================================ -->
+<section class="page" id="page-contact">
+  <div class="ph-head">
+    <div class="wrap">
+      <div class="crumb"><a href="#accueil">Accueil</a> / Contact</div>
+      <div class="g12">
+        <div class="c7 fade"><h1>Parlons de votre projet.</h1></div>
+        <div class="c4 fade" style="--s:9"><p class="muted" style="margin:0">Votre demande sera orientée vers l'agence la plus adaptée.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec papier">
+    <div class="wrap g12" style="align-items:start">
+      <div class="c7 fade">
+        <form id="contact-form" novalidate>
+          <div class="row2">
+            <label>Nom<input id="f-nom" autocomplete="family-name"><span class="err"></span></label>
+            <label>Prénom<input id="f-prenom" autocomplete="given-name"><span class="err"></span></label>
+          </div>
+          <label>Adresse e-mail<input id="f-email" type="email" autocomplete="email"><span class="err"></span></label>
+          <label>Objet<input id="f-objet"><span class="err"></span></label>
+          <label>Message<textarea id="f-message"></textarea><span class="err"></span></label>
+          <div><button class="btn" type="submit">Envoyer le message</button></div>
+          <div class="form-msg" id="form-msg" role="status"></div>
+        </form>
+      </div>
+      <aside class="c4 fade" style="--s:9">
+        <h4>Horaires</h4>
+        <p class="muted" style="margin:4px 0 0;font-size:15.5px">Communs aux trois agences.</p>
+        <ul class="hours"><li><span>Lundi au vendredi</span><b>09h00 – 12h30</b></li><li><span>Lundi au vendredi</span><b>13h30 – 17h00</b></li></ul>
+        <h4 style="margin-top:44px">Nos agences</h4>
+        <div class="ag" style="margin-top:12px"><h3 style="font-size:18px">Toulouse</h3><p>Siège principal</p></div>
+        <div class="ag"><h3 style="font-size:18px">Montpellier</h3><p>Développement informatique</p></div>
+        <div class="ag"><h3 style="font-size:18px">Bordeaux</h3><p>Support technique et assistance</p></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- =================== PIED DE PAGE =================== -->
+<footer>
+  <div class="wrap">
+    <div class="g12">
+      <div class="c4">
+        <a class="logo" href="#accueil">
+          <svg class="mark" viewBox="140 365 262 250"><use href="#m-dark" fill="#F7F4EF"/><use href="#m-terra" fill="#BE815A"/></svg>
+          <span class="sep"></span>
+          <span class="wm"><span>LES</span><b>MIAGISTES</b></span>
+        </a>
+        <div class="tag">SOLUTIONS INFORMATIQUES</div>
+        <p style="max-width:36ch">Développement, support technique et accompagnement numérique des entreprises. Siège à Toulouse, agences à Montpellier et Bordeaux.</p>
+      </div>
+      <div class="c2" style="--s:6"><h4>Navigation</h4><ul><li><a href="#accueil">Accueil</a></li><li><a href="#expertises">Expertises</a></li><li><a href="#agences">Nos agences</a></li><li><a href="#a-propos">À propos</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div class="c3"><h4>Agences</h4><ul><li><a href="#agences">Toulouse – Siège</a></li><li><a href="#agences">Montpellier – Développement</a></li><li><a href="#agences">Bordeaux – Support</a></li></ul></div>
+      <div class="c2"><h4>Collaborateurs</h4><ul><li><a href="#espace-rh">Espace RH</a></li><li><a href="#chatbot">Assistant RH Onboarding</a></li></ul></div>
+    </div>
+    <div class="foot-end"><span>© Les Miagistes · Photographies : Pexels et Unsplash (licences libres)</span><span class="edu">Projet pédagogique – Entreprise fictive Les Miagistes</span></div>
+  </div>
+</footer>
+
+<script>
+{
+/* ============================================================
+   CONTENUS RÉPÉTÉS — modifiez-les ici
+   ============================================================ */
+const VALEURS = [
+  ['Innovation', 'Faire évoluer les outils et les pratiques.'],
+  ['Esprit d\'équipe', 'Avancer ensemble, entre agences et métiers.'],
+  ['Proximité avec les clients', 'Être à l\'écoute et disponible.'],
+  ['Professionnalisme', 'Rigueur et fiabilité dans chaque mission.'],
+  ['Qualité de service', 'Un service clair, suivi et efficace.']
+];
+
+// Thèmes RH : à compléter uniquement avec vos contenus officiels
+const RH = [
+  ['Démarches d\'arrivée', 'Les étapes de votre arrivée sont organisées avec l\'équipe RH du siège de Toulouse.'],
+  ['Documents à préparer', 'La liste des pièces à fournir vous est communiquée par le service RH.'],
+  ['Horaires de travail', 'Du lundi au vendredi, de 09h00 à 12h30 et de 13h30 à 17h00.'],
+  ['Informations sur les agences', 'Toulouse (siège), Montpellier (développement) et Bordeaux (support).'],
+  ['Procédures administratives', 'Le service RH vous accompagne dans l\'ensemble de vos démarches administratives.'],
+  ['Demandes au service RH', 'Adressez vos questions à l\'équipe RH, ou posez-les d\'abord à l\'assistant RH Onboarding.']
+];
+
+// Les fondateurs (page À propos)
+const FONDATEURS = [
+  ['Khair', 'MEGHNINI', 'Président-directeur général', 'Siège de Toulouse', 'Pilote la stratégie de l\'entreprise et coordonne les trois agences.'],
+  ['Laid', 'FACI', 'Directeur de l\'agence de développement', 'Montpellier', 'Encadre la réalisation et le suivi des projets informatiques.'],
+  ['Ayman', 'FELIOUNE', 'Directeur de l\'agence support', 'Bordeaux', 'Supervise l\'assistance technique et l\'accompagnement des clients.'],
+  ['M\'Hamed', 'KEBAILI', 'Directeur administratif et des ressources humaines', 'Siège de Toulouse', 'Responsable de l\'administration, du recrutement et de l\'intégration des collaborateurs.']
+];
+document.querySelectorAll('[data-founders]').forEach(el => {
+  el.innerHTML = FONDATEURS.map(([p, n, role, lieu, txt]) =>
+    `<div><div class="ini">${p[0]}${n[0]}</div><h3>${p} ${n}</h3><div class="role">${role}</div><p>${lieu}. ${txt}</p></div>`).join('');
+});
+
+document.querySelectorAll('[data-values]').forEach(el => {
+  el.innerHTML = VALEURS.map(([t, d]) => `<div><h4>${t}</h4><p>${d}</p></div>`).join('');
+});
+document.querySelectorAll('[data-topics]').forEach(el => {
+  el.innerHTML = RH.map(([t, d]) => `<div class="topic"><h4>${t}</h4><p>${d}</p></div>`).join('');
+});
+
+/* ---------- Monogramme utilisé en filigrane dans les emplacements photo ---------- */
+const mono = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="140 365 262 250"><polygon fill="#212932" points="147,373 275,460 395,373 395,435 275,517 193,458 193,572 147,603"/><polygon fill="#212932" points="282,533 395,453 395,610 357,584 357,540 282,590"/></svg>`;
+document.documentElement.style.setProperty('--mono', `url("data:image/svg+xml,${encodeURIComponent(mono)}")`);
+
+/* ---------- Carte du Sud-Ouest (tracé simplifié) ---------- */
+const X = lon => (lon + 2) * 100;
+const Y = lat => (46 - lat) * 140;
+const pts = arr => arr.map(([lon, lat]) => `${X(lon).toFixed(0)},${Y(lat).toFixed(0)}`).join(' ');
+const atl = [[-2,46],[-1.2,46],[-1.12,45.6],[-1.2,45.2],[-1.25,44.65],[-1.35,44.1],[-1.45,43.6],[-1.78,43.37],[-2,43.33]];
+const med = [[3.17,42.43],[3.05,42.8],[3.1,43.1],[3.5,43.28],[3.9,43.5],[4.2,43.45],[4.6,43.38],[5,43.33],[5,42.2],[3.3,42.2],[3.32,42.32]];
+const pyr = [[-1.78,43.37],[-1.4,43.05],[-0.7,42.85],[0.7,42.7],[1.45,42.6],[2.2,42.43],[3.17,42.43]];
+const villes = [
+  { nom:'Bordeaux', sous:'Support', lon:-0.58, lat:44.84, siege:false, dx:16, ancre:'start' },
+  { nom:'Toulouse', sous:'Siège', lon:1.44, lat:43.6, siege:true, dx:16, ancre:'start' },
+  { nom:'Montpellier', sous:'Développement', lon:3.88, lat:43.61, siege:false, dx:-16, ancre:'end' }
+];
+const svgMap = `<svg viewBox="0 0 700 532" role="img" aria-label="Carte des agences : Bordeaux, Toulouse et Montpellier">
+  <rect width="700" height="532" fill="#DED6CA"/>
+  <polygon points="${pts(atl)}" fill="#F7F4EF"/>
+  <polygon points="${pts(med)}" fill="#F7F4EF"/>
+  <polyline points="${pts(atl.slice(1,-1))}" fill="none" stroke="#A9B4BC" stroke-width="1.2"/>
+  <polyline points="${pts(med.slice(0,8))}" fill="none" stroke="#A9B4BC" stroke-width="1.2"/>
+  <polyline points="${pts(pyr)}" fill="none" stroke="#B4A996" stroke-width="1" stroke-dasharray="3 5"/>
+  <text x="${X(-1.75)}" y="${Y(44.4)}" font-family="IBM Plex Sans" font-style="italic" font-size="15" fill="#7E8C96" transform="rotate(-90 ${X(-1.75)} ${Y(44.4)})" text-anchor="middle">Océan Atlantique</text>
+  <text x="${X(4.3)}" y="${Y(42.75)}" font-family="IBM Plex Sans" font-style="italic" font-size="15" fill="#7E8C96" text-anchor="middle">Mer Méditerranée</text>
+  <polyline points="${pts(villes.map(v => [v.lon, v.lat]))}" fill="none" stroke="#4A6273" stroke-width="1.2" stroke-dasharray="2 6" stroke-linecap="round"/>
+  ${villes.map(v => `
+    <circle cx="${X(v.lon)}" cy="${Y(v.lat)}" r="${v.siege ? 9 : 7}" fill="${v.siege ? '#BE815A' : '#F7F4EF'}" stroke="${v.siege ? '#BE815A' : '#212932'}" stroke-width="2"/>
+    <text x="${X(v.lon) + v.dx}" y="${Y(v.lat) - 4}" text-anchor="${v.ancre}" font-family="Schibsted Grotesk" font-weight="500" font-size="22" fill="#212932">${v.nom}</text>
+    <text x="${X(v.lon) + v.dx}" y="${Y(v.lat) + 17}" text-anchor="${v.ancre}" font-family="IBM Plex Sans" font-size="15" fill="#5A626B">${v.sous}</text>`).join('')}
+</svg>`;
+document.querySelectorAll('[data-map]').forEach(el => el.innerHTML = svgMap);
+
+/* ---------- Photos : emplacement neutre tant que l'image manque ---------- */
+document.querySelectorAll('.ph img').forEach(img => {
+  const empty = () => { img.parentElement.classList.add('empty'); img.remove(); };
+  if (img.complete && !img.naturalWidth) empty(); else img.addEventListener('error', empty);
+});
+
+/* ---------- Navigation entre les pages ---------- */
+const PAGES = { 'accueil':'Accueil', 'expertises':'Expertises', 'agences':'Nos agences', 'a-propos':'À propos', 'espace-rh':'Espace RH', 'contact':'Contact' };
+const menu = document.getElementById('menu');
+const burger = document.getElementById('burger');
+const io = ('IntersectionObserver' in window) ? new IntersectionObserver(list => {
+  list.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: .1 }) : null;
+
+function show() {
+  const name = location.hash.slice(1);
+  let page = PAGES[name] ? name : 'accueil';
+  const anchor = !PAGES[name] && name ? document.getElementById(name) : null;
+  if (anchor && anchor.closest('.page')) page = anchor.closest('.page').id.replace('page-', '');
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === 'page-' + page));
+  menu.querySelectorAll('a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + page));
+  menu.classList.remove('open');
+  burger.setAttribute('aria-expanded', 'false');
+  document.getElementById('page-' + page).querySelectorAll('.fade').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+  if (anchor) anchor.scrollIntoView(); else window.scrollTo(0, 0);
+  document.title = 'Les Miagistes – ' + PAGES[page];
+}
+window.addEventListener('hashchange', show);
+burger.addEventListener('click', () => burger.setAttribute('aria-expanded', String(menu.classList.toggle('open'))));
+show();
+
+
+/* ============================================================
+   ESPACE COLLABORATEUR — connexion simulée
+   Les comptes sont gardés dans le navigateur (localStorage).
+   Ce n'est PAS une vraie sécurité : un vrai site aurait besoin
+   d'un serveur et d'une base de données.
+   ============================================================ */
+const SERVICES = ['Direction', 'Ressources humaines', 'Administration', 'Ventes', 'Comptabilité',
+                  'Développement informatique', 'Support technique', 'Accompagnement numérique'];
+const AGENCES = { 'Toulouse':'Siège principal', 'Montpellier':'Agence de développement', 'Bordeaux':'Agence support' };
+
+// Compte de démonstration (données fictives)
+const DEMO = { prenom:'Camille', nom:'Martin', email:'camille.demo@exemple.fr', pass:'Demo2026',
+               service:'Développement informatique', poste:'Développeuse', agence:'Montpellier', arrivee:'2024-09-02', demo:true };
+
+// Lecture / écriture dans le navigateur (protégé par try/catch)
+let memoire = { users: [], session: null };
+function lire(cle) {
+  try { const v = localStorage.getItem(cle); return v ? JSON.parse(v) : null; } catch (e) { return memoire[cle]; }
+}
+function ecrire(cle, valeur) {
+  memoire[cle] = valeur;
+  try { localStorage.setItem(cle, JSON.stringify(valeur)); } catch (e) {}
+}
+const users = () => lire('lm_users') || [];
+
+// Le mot de passe n'est jamais stocké en clair : on garde son empreinte (hachage)
+async function hacher(texte) {
+  if (window.crypto && crypto.subtle) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texte));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  let h = 0; for (const c of texte) h = (h * 31 + c.charCodeAt(0)) | 0; return 'x' + h;
+}
+
+const $ = id => document.getElementById(id);
+$('s-service').innerHTML = '<option value="">Choisir…</option>' + SERVICES.map(v => `<option>${v}</option>`).join('');
+$('s-agence').innerHTML = '<option value="">Choisir…</option>' + Object.keys(AGENCES).map(v => `<option>${v}</option>`).join('');
+
+// Onglets Se connecter / Créer un compte
+function onglet(nom) {
+  const login = nom === 'login';
+  $('tab-login').setAttribute('aria-selected', login);
+  $('tab-signup').setAttribute('aria-selected', !login);
+  $('login-form').hidden = !login;
+  $('signup-form').hidden = login;
+}
+$('tab-login').addEventListener('click', () => onglet('login'));
+$('tab-signup').addEventListener('click', () => onglet('signup'));
+
+// Texte échappé avant affichage
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+
+// Ancienneté à partir de la date d'arrivée
+function anciennete(dateTexte) {
+  const debut = new Date(dateTexte + 'T00:00:00');
+  const auj = new Date();
+  if (debut > auj) {
+    const jours = Math.ceil((debut - auj) / 86400000);
+    return `Arrivée dans ${jours} jour${jours > 1 ? 's' : ''}`;
+  }
+  let mois = (auj.getFullYear() - debut.getFullYear()) * 12 + (auj.getMonth() - debut.getMonth());
+  if (auj.getDate() < debut.getDate()) mois--;
+  const ans = Math.floor(mois / 12), reste = mois % 12;
+  if (ans === 0 && reste === 0) return 'Moins d\'un mois';
+  const parts = [];
+  if (ans > 0) parts.push(`${ans} an${ans > 1 ? 's' : ''}`);
+  if (reste > 0) parts.push(`${reste} mois`);
+  return parts.join(' et ');
+}
+const dateFr = d => new Date(d + 'T00:00:00').toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric' });
+
+// Affichage selon l'état de connexion
+function afficherCompte() {
+  const email = lire('lm_session');
+  const u = email === DEMO.email ? DEMO : users().find(x => x.email === email);
+  $('auth-out').hidden = !!u;
+  $('auth-in').hidden = !u;
+  if (!u) return;
+  $('d-initiales').textContent = (u.prenom[0] + u.nom[0]).toUpperCase();
+  $('d-bonjour').textContent = `Bonjour ${u.prenom} ${u.nom}`;
+  const infos = [
+    ['Poste', esc(u.poste), esc(u.service)],
+    ['Agence', esc(u.agence), AGENCES[u.agence] || ''],
+    ['Date d\'arrivée', dateFr(u.arrivee), ''],
+    ['Ancienneté', anciennete(u.arrivee), ''],
+    ['Horaires', '09h00 – 12h30', '13h30 – 17h00, du lundi au vendredi'],
+    ['Adresse e-mail', esc(u.email), '']
+  ];
+  $('d-infos').innerHTML = infos.map(([t, v, s]) => `<div><dt>${t}</dt><dd>${v}${s ? `<small>${s}</small>` : ''}</dd></div>`).join('');
+  $('d-demo').hidden = !u.demo;
+  $('delete-btn').hidden = !!u.demo;
+}
+
+// Connexion
+$('login-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = $('l-email').value.trim().toLowerCase();
+  const pass = $('l-pass').value;
+  let ok = false;
+  if (email === DEMO.email) ok = pass === DEMO.pass;
+  else {
+    const u = users().find(x => x.email === email);
+    ok = !!u && u.hash === await hacher(pass);
+  }
+  if (!ok) { $('login-err').textContent = 'Adresse e-mail ou mot de passe incorrect.'; return; }
+  $('login-err').textContent = '';
+  ecrire('lm_session', email);
+  $('login-form').reset();
+  afficherCompte();
+});
+$('demo-btn').addEventListener('click', () => { ecrire('lm_session', DEMO.email); afficherCompte(); });
+
+// Création de compte
+$('signup-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const v = id => $(id).value.trim();
+  const email = v('s-email').toLowerCase();
+  let erreur = '';
+  if (!v('s-prenom') || !v('s-nom')) erreur = 'Veuillez indiquer votre prénom et votre nom.';
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) erreur = 'Veuillez saisir une adresse e-mail valide.';
+  else if (email === DEMO.email || users().some(x => x.email === email)) erreur = 'Un compte existe déjà avec cette adresse.';
+  else if (!v('s-service') || !v('s-poste') || !v('s-agence') || !v('s-date')) erreur = 'Veuillez compléter le service, le poste, l\'agence et la date d\'arrivée.';
+  else if ($('s-pass').value.length < 8) erreur = 'Le mot de passe doit contenir au moins 8 caractères.';
+  else if ($('s-pass').value !== $('s-pass2').value) erreur = 'Les deux mots de passe ne correspondent pas.';
+  $('signup-err').textContent = erreur;
+  if (erreur) return;
+  const liste = users();
+  liste.push({ prenom:v('s-prenom'), nom:v('s-nom'), email, service:v('s-service'), poste:v('s-poste'),
+               agence:v('s-agence'), arrivee:v('s-date'), hash: await hacher($('s-pass').value) });
+  ecrire('lm_users', liste);
+  ecrire('lm_session', email);
+  $('signup-form').reset();
+  afficherCompte();
+});
+
+// Déconnexion et suppression
+$('logout-btn').addEventListener('click', () => { ecrire('lm_session', null); onglet('login'); afficherCompte(); });
+$('delete-btn').addEventListener('click', () => {
+  const email = lire('lm_session');
+  ecrire('lm_users', users().filter(x => x.email !== email));
+  ecrire('lm_session', null);
+  afficherCompte();
+});
+afficherCompte();
+
+/* ---------- Formulaire de contact ---------- */
+const form = document.getElementById('contact-form');
+const msg = document.getElementById('form-msg');
+const rules = {
+  'f-nom': v => v.trim() ? '' : 'Veuillez indiquer votre nom.',
+  'f-prenom': v => v.trim() ? '' : 'Veuillez indiquer votre prénom.',
+  'f-email': v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Veuillez saisir une adresse e-mail valide.',
+  'f-objet': v => v.trim() ? '' : 'Veuillez préciser l\'objet de votre message.',
+  'f-message': v => v.trim().length >= 10 ? '' : 'Votre message doit contenir au moins 10 caractères.'
+};
+function check(id) {
+  const field = document.getElementById(id);
+  const error = rules[id](field.value);
+  field.classList.toggle('invalid', !!error);
+  field.nextElementSibling.textContent = error;
+  return !error;
+}
+Object.keys(rules).forEach(id => document.getElementById(id).addEventListener('blur', () => check(id)));
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const ok = Object.keys(rules).map(check).every(Boolean);
+  if (!ok) { msg.classList.remove('show'); form.querySelector('.invalid').focus(); return; }
+  msg.textContent = `Merci ${document.getElementById('f-prenom').value.trim()}, votre message est prêt. Projet pédagogique : ce formulaire n'est relié à aucune messagerie, aucun message n'a été transmis.`;
+  msg.classList.add('show');
+  form.reset();
+});
+}
+</script>
+
+<!-- ================================================================
+     CODE D'INTÉGRATION BOTPRESS — à coller ici (juste avant </body>)
+     en ciblant le conteneur #bp-webchat de la page Espace RH.
+     ================================================================ -->
+</body>
+</html>
