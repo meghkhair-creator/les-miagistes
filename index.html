@@ -93,6 +93,10 @@ p{margin:0 0 1em}
 .menu .rh a{background:var(--ink);color:#F7F4EF;padding:10px 18px}
 .menu .rh a::after{display:none}
 .menu .rh a:hover,.menu .rh a.active{background:var(--terra-d);color:#fff}
+.menu .user a{display:flex;align-items:center;gap:10px;padding:4px 0;color:var(--ink)}
+.menu .user a::after{display:none}
+.menu .user .ini{width:34px;height:34px;display:grid;place-items:center;background:var(--ardoise);color:#fff;font:500 13px var(--titre);flex:none}
+.menu .user a:hover #nav-nom{color:var(--terra-d)}
 .burger{display:none;margin-left:auto;width:46px;height:46px;background:none;border:1px solid var(--line);cursor:pointer;color:var(--ink)}
 @media(max-width:1020px){
   .burger{display:grid;place-items:center}
@@ -101,6 +105,7 @@ p{margin:0 0 1em}
   .menu a{display:block;padding:15px 0;font-size:17px;border-bottom:1px solid var(--line-l)}
   .menu a::after{display:none}
   .menu .rh a{margin-top:16px;text-align:center;border:0}
+  .menu .user a{padding:14px 0;border-bottom:0}
 }
 
 /* ---------- Pages ---------- */
@@ -236,6 +241,9 @@ main{padding-top:108px}
 #bp-webchat{position:relative;min-height:640px;background:var(--papier);border:1px solid var(--line);box-shadow:0 1px 0 var(--line),0 24px 48px -32px rgba(33,41,50,.35)}
 .bp-head{display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line);background:var(--ink);color:#fff;font:500 15px var(--titre)}
 .bp-head i{width:8px;height:8px;border-radius:50%;background:#8FBF8A}
+#bp-mount{position:absolute;inset:0}
+#bp-webchat.ready .bp-head,#bp-webchat.ready .bp-wait{display:none}
+#bp-webchat.ready{height:680px}
 .bp-wait{padding:clamp(28px,5vw,60px);display:grid;gap:10px;align-content:center;min-height:580px}
 .bp-wait h3{font-size:21px}
 .bp-wait p{color:var(--muted);max-width:46ch;margin:0}
@@ -350,6 +358,7 @@ footer a:hover{color:#E2B593}
         <li><a href="#a-propos">À propos</a></li>
         <li><a href="#contact">Contact</a></li>
         <li class="rh"><a href="#espace-rh" id="nav-rh">Espace RH</a></li>
+        <li class="user" id="nav-user" hidden><a href="#compte" title="Mon espace collaborateur"><span class="ini" id="nav-ini"></span><span id="nav-nom"></span></a></li>
       </ul>
     </div>
   </nav>
@@ -733,19 +742,17 @@ footer a:hover{color:#E2B593}
       </div>
 
       <!-- ==========================================================
-           EMPLACEMENT DU CHATBOT BOTPRESS « RH Onboarding »
-           1. Dans Botpress Studio, récupérez le code d'intégration du Webchat.
-           2. Collez-le en bas de cette page, juste avant </body>.
-           3. Configurez-le pour s'afficher dans ce conteneur : id="bp-webchat"
-           4. Supprimez ensuite les blocs .bp-head et .bp-wait ci-dessous.
+           CHATBOT BOTPRESS « RH Onboarding »
+           Le chatbot s'affiche dans #bp-mount (mode "embed").
+           Le message d'attente reste visible tant qu'il n'est pas chargé.
            ========================================================== -->
       <div id="bp-webchat" class="fade">
         <div class="bp-head"><i></i>RH Onboarding</div>
         <div class="bp-wait">
-          <h3>L'assistant arrive bientôt ici.</h3>
-          <p>Cet espace accueillera l'assistant Botpress de l'équipe RH.</p>
-          <p style="font-size:14.5px">Conteneur prévu : <code>#bp-webchat</code></p>
+          <h3>Chargement de l'assistant…</h3>
+          <p>Si l'assistant ne s'affiche pas, vérifiez votre connexion puis rechargez la page.</p>
         </div>
+        <div id="bp-mount"></div>
       </div>
     </div>
   </div>
@@ -1012,6 +1019,8 @@ function afficherCompte() {
   const u = email === DEMO.email ? DEMO : users().find(x => x.email === email);
   $('auth-out').hidden = !!u;
   $('auth-in').hidden = !u;
+  $('nav-user').hidden = !u;
+  if (u) { $('nav-ini').textContent = (u.prenom[0] + u.nom[0]).toUpperCase(); $('nav-nom').textContent = u.prenom + ' ' + u.nom; }
   if (!u) return;
   $('d-initiales').textContent = (u.prenom[0] + u.nom[0]).toUpperCase();
   $('d-bonjour').textContent = `Bonjour ${u.prenom} ${u.nom}`;
@@ -1110,7 +1119,22 @@ form.addEventListener('submit', e => {
 </script>
 
 <!-- ================================================================
-     CODE D'INTÉGRATION BOTPRESS — à coller ici (juste avant </body>)
+     CHATBOT BOTPRESS « RH Onboarding » — code fourni par Botpress.
+     Modifications : mode "embed" + target "#bp-mount" pour l'afficher
+     dans la page Espace RH (au lieu d'une bulle flottante).
+     ================================================================ -->
+<link rel="stylesheet" href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css" />
+<script src="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.js"></script>
+<script>
+  fetch("https://vdk-viber-runtime-prod.bot.botpress.host/edge/bots/926a01ce-3e7a-455d-b819-5501f2d02114/config")
+    .then((res) => res.json())
+    .then(({ webchat }) =>
+      VdkEdgeWebchat.mount({ ...webchat, mode: "embed", target: "#bp-mount", baseUrl: "https://vdk-viber-runtime-prod.bot.botpress.host", botId: "926a01ce-3e7a-455d-b819-5501f2d02114" })
+    )
+    .then(() => document.getElementById("bp-webchat").classList.add("ready"))
+    .catch((err) => console.log("Chatbot RH Onboarding non chargé :", err));
+</script>
+</body>)
      en ciblant le conteneur #bp-webchat de la page Espace RH.
      ================================================================ -->
 </body>
