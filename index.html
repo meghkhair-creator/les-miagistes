@@ -243,6 +243,12 @@ main{padding-top:108px}
 .bp-head i{width:8px;height:8px;border-radius:50%;background:#8FBF8A}
 #bp-mount{position:absolute;inset:0}
 #bp-webchat.ready .bp-head,#bp-webchat.ready .bp-wait{display:none}
+.bp-locked{display:none;padding:clamp(28px,5vw,60px);gap:10px;align-content:center;min-height:580px}
+.bp-locked h3{font-size:21px}
+.bp-locked p{color:var(--muted);max-width:46ch;margin:0}
+.bp-locked .lien{justify-self:start}
+#bp-webchat.locked .bp-locked{display:grid}
+#bp-webchat.locked .bp-wait,#bp-webchat.locked #bp-mount{display:none}
 #bp-webchat.ready{height:680px}
 .bp-wait{padding:clamp(28px,5vw,60px);display:grid;gap:10px;align-content:center;min-height:580px}
 .bp-wait h3{font-size:21px}
@@ -261,7 +267,10 @@ main{padding-top:108px}
 .demo code,.small-note code{font-size:14px;background:var(--pierre);padding:1px 6px}
 .demo .lien{background-color:transparent;color:var(--ink);justify-self:start;font-size:15px}
 .auth-box{background:var(--papier);border:1px solid var(--line);padding:clamp(22px,3vw,36px)}
-.tabs{display:flex;gap:28px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.auth-title{font-size:20px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.no-signup{display:grid;gap:4px;margin-top:22px;padding:14px 16px;background:var(--pierre);border-left:2px solid var(--ardoise);font-size:15px}
+.no-signup b{font:500 15px var(--titre)}
+.no-signup span{color:var(--muted)}
 .tabs button{background:none;border:0;padding:0 0 12px;font:500 16px var(--titre);color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;min-height:44px}
 .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--terra)}
 select{font:16.5px var(--texte);color:var(--ink);background:var(--papier);border:1px solid var(--line);border-radius:0;padding:12px 14px;min-height:50px}
@@ -659,20 +668,17 @@ footer a:hover{color:#E2B593}
         <div class="c5 fade">
           <div class="xp-who">Espace collaborateur</div>
           <h2 style="margin-bottom:18px">Accédez à vos informations personnelles.</h2>
-          <p class="muted">Connectez-vous pour retrouver votre poste, votre agence, votre date d'arrivée et votre ancienneté.</p>
+          <p class="muted">Connectez-vous avec les identifiants fournis par le service RH pour retrouver votre poste, votre agence, votre date d'arrivée et votre ancienneté.</p>
           <div class="demo">
             <b>Compte de démonstration</b>
-            <span>E-mail : <code>camille.demo@exemple.fr</code></span>
+            <span>E-mail : <code>yacine.benali@exemple.fr</code></span>
             <span>Mot de passe : <code>Demo2026</code></span>
             <button class="lien" type="button" id="demo-btn" style="border:0;cursor:pointer;margin-top:6px">Se connecter avec ce compte</button>
           </div>
         </div>
         <div class="c6 fade" style="--s:7">
           <div class="auth-box">
-            <div class="tabs" role="tablist">
-              <button type="button" role="tab" id="tab-login" aria-selected="true">Se connecter</button>
-              <button type="button" role="tab" id="tab-signup" aria-selected="false">Créer un compte</button>
-            </div>
+            <h3 class="auth-title">Se connecter</h3>
 
             <form id="login-form" novalidate>
               <label>Adresse e-mail<input id="l-email" type="email" autocomplete="username"></label>
@@ -681,28 +687,11 @@ footer a:hover{color:#E2B593}
               <div><button class="btn" type="submit">Se connecter</button></div>
             </form>
 
-            <form id="signup-form" novalidate hidden>
-              <div class="row2">
-                <label>Prénom<input id="s-prenom" autocomplete="given-name"></label>
-                <label>Nom<input id="s-nom" autocomplete="family-name"></label>
-              </div>
-              <label>Adresse e-mail<input id="s-email" type="email" autocomplete="email"></label>
-              <div class="row2">
-                <label>Service<select id="s-service"></select></label>
-                <label>Intitulé du poste<input id="s-poste" placeholder="Ex. : Développeur"></label>
-              </div>
-              <div class="row2">
-                <label>Agence<select id="s-agence"></select></label>
-                <label>Date d'arrivée<input id="s-date" type="date"></label>
-              </div>
-              <div class="row2">
-                <label>Mot de passe<input id="s-pass" type="password" autocomplete="new-password"></label>
-                <label>Confirmation<input id="s-pass2" type="password" autocomplete="new-password"></label>
-              </div>
-              <span class="err" id="signup-err"></span>
-              <div><button class="btn" type="submit">Créer mon compte</button></div>
-            </form>
-            <p class="small-note">Simulation pédagogique : les comptes sont enregistrés uniquement dans ce navigateur. N'utilisez pas un vrai mot de passe.</p>
+            <div class="no-signup">
+              <b>Pas encore de compte ?</b>
+              <span>Les comptes ne sont pas en libre inscription. Le service RH crée votre compte le jour de votre arrivée et vous remet vos identifiants.</span>
+            </div>
+            <p class="small-note">Simulation pédagogique : la connexion fonctionne uniquement dans ce navigateur. N'utilisez pas un vrai mot de passe.</p>
           </div>
         </div>
       </div>
@@ -722,7 +711,6 @@ footer a:hover{color:#E2B593}
         </div>
         <dl class="dash" id="d-infos"></dl>
         <p class="small-note" id="d-demo" hidden>Compte de démonstration : informations fictives.</p>
-        <button class="del" type="button" id="delete-btn">Supprimer mon compte de ce navigateur</button>
       </div>
     </div>
   </div>
@@ -751,6 +739,11 @@ footer a:hover{color:#E2B593}
         <div class="bp-wait">
           <h3>Chargement de l'assistant…</h3>
           <p>Si l'assistant ne s'affiche pas, vérifiez votre connexion puis rechargez la page.</p>
+        </div>
+        <div class="bp-locked">
+          <h3>Assistant réservé aux collaborateurs</h3>
+          <p>Connectez-vous à votre espace collaborateur pour discuter avec notre assistant.</p>
+          <a class="lien" href="#compte">Me connecter</a>
         </div>
         <div id="bp-mount"></div>
       </div>
@@ -953,8 +946,9 @@ const SERVICES = ['Direction', 'Ressources humaines', 'Administration', 'Ventes'
 const AGENCES = { 'Toulouse':'Siège principal', 'Montpellier':'Agence de développement', 'Bordeaux':'Agence support' };
 
 // Compte de démonstration (données fictives)
-const DEMO = { prenom:'Camille', nom:'Martin', email:'camille.demo@exemple.fr', pass:'Demo2026',
-               service:'Développement informatique', poste:'Développeuse', agence:'Montpellier', arrivee:'2024-09-02', demo:true };
+// Salarié S001 de la base de données RH
+const DEMO = { prenom:'Yacine', nom:'Benali', email:'yacine.benali@exemple.fr', pass:'Demo2026',
+               service:'Administration', poste:'Assistant administratif', agence:'Toulouse', arrivee:'2026-11-09', demo:true };
 
 // Lecture / écriture dans le navigateur (protégé par try/catch)
 let memoire = { users: [], session: null };
@@ -977,19 +971,6 @@ async function hacher(texte) {
 }
 
 const $ = id => document.getElementById(id);
-$('s-service').innerHTML = '<option value="">Choisir…</option>' + SERVICES.map(v => `<option>${v}</option>`).join('');
-$('s-agence').innerHTML = '<option value="">Choisir…</option>' + Object.keys(AGENCES).map(v => `<option>${v}</option>`).join('');
-
-// Onglets Se connecter / Créer un compte
-function onglet(nom) {
-  const login = nom === 'login';
-  $('tab-login').setAttribute('aria-selected', login);
-  $('tab-signup').setAttribute('aria-selected', !login);
-  $('login-form').hidden = !login;
-  $('signup-form').hidden = login;
-}
-$('tab-login').addEventListener('click', () => onglet('login'));
-$('tab-signup').addEventListener('click', () => onglet('signup'));
 
 // Texte échappé avant affichage
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
@@ -1020,6 +1001,9 @@ function afficherCompte() {
   $('auth-out').hidden = !!u;
   $('auth-in').hidden = !u;
   $('nav-user').hidden = !u;
+  // On prévient le chatbot (code en bas de page) de l'état de connexion
+  window.lmUtilisateur = u ? { prenom: u.prenom, nom: u.nom, email: u.email } : null;
+  if (window.majChatbot) window.majChatbot();
   if (u) { $('nav-ini').textContent = (u.prenom[0] + u.nom[0]).toUpperCase(); $('nav-nom').textContent = u.prenom + ' ' + u.nom; }
   if (!u) return;
   $('d-initiales').textContent = (u.prenom[0] + u.nom[0]).toUpperCase();
@@ -1034,7 +1018,6 @@ function afficherCompte() {
   ];
   $('d-infos').innerHTML = infos.map(([t, v, s]) => `<div><dt>${t}</dt><dd>${v}${s ? `<small>${s}</small>` : ''}</dd></div>`).join('');
   $('d-demo').hidden = !u.demo;
-  $('delete-btn').hidden = !!u.demo;
 }
 
 // Connexion
@@ -1056,37 +1039,8 @@ $('login-form').addEventListener('submit', async e => {
 });
 $('demo-btn').addEventListener('click', () => { ecrire('lm_session', DEMO.email); afficherCompte(); });
 
-// Création de compte
-$('signup-form').addEventListener('submit', async e => {
-  e.preventDefault();
-  const v = id => $(id).value.trim();
-  const email = v('s-email').toLowerCase();
-  let erreur = '';
-  if (!v('s-prenom') || !v('s-nom')) erreur = 'Veuillez indiquer votre prénom et votre nom.';
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) erreur = 'Veuillez saisir une adresse e-mail valide.';
-  else if (email === DEMO.email || users().some(x => x.email === email)) erreur = 'Un compte existe déjà avec cette adresse.';
-  else if (!v('s-service') || !v('s-poste') || !v('s-agence') || !v('s-date')) erreur = 'Veuillez compléter le service, le poste, l\'agence et la date d\'arrivée.';
-  else if ($('s-pass').value.length < 8) erreur = 'Le mot de passe doit contenir au moins 8 caractères.';
-  else if ($('s-pass').value !== $('s-pass2').value) erreur = 'Les deux mots de passe ne correspondent pas.';
-  $('signup-err').textContent = erreur;
-  if (erreur) return;
-  const liste = users();
-  liste.push({ prenom:v('s-prenom'), nom:v('s-nom'), email, service:v('s-service'), poste:v('s-poste'),
-               agence:v('s-agence'), arrivee:v('s-date'), hash: await hacher($('s-pass').value) });
-  ecrire('lm_users', liste);
-  ecrire('lm_session', email);
-  $('signup-form').reset();
-  afficherCompte();
-});
-
-// Déconnexion et suppression
-$('logout-btn').addEventListener('click', () => { ecrire('lm_session', null); onglet('login'); afficherCompte(); });
-$('delete-btn').addEventListener('click', () => {
-  const email = lire('lm_session');
-  ecrire('lm_users', users().filter(x => x.email !== email));
-  ecrire('lm_session', null);
-  afficherCompte();
-});
+// Déconnexion
+$('logout-btn').addEventListener('click', () => { ecrire('lm_session', null); afficherCompte(); });
 afficherCompte();
 
 /* ---------- Formulaire de contact ---------- */
@@ -1119,23 +1073,77 @@ form.addEventListener('submit', e => {
 </script>
 
 <!-- ================================================================
-     CHATBOT BOTPRESS « RH Onboarding » — code fourni par Botpress.
-     Modifications : mode "embed" + target "#bp-mount" pour l'afficher
-     dans la page Espace RH (au lieu d'une bulle flottante).
+     CHATBOT BOTPRESS « RH Onboarding » — code fourni par Botpress, modifié :
+     - affiché dans la page (mode "embed", dans #bp-mount) ;
+     - visible uniquement quand un collaborateur est connecté ;
+     - accueil personnalisé avec le prénom de la personne connectée ;
+     - une conversation séparée pour chaque compte (storageKey).
      ================================================================ -->
 <link rel="stylesheet" href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css" />
 <script src="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.js"></script>
 <script>
-  fetch("https://vdk-viber-runtime-prod.bot.botpress.host/edge/bots/926a01ce-3e7a-455d-b819-5501f2d02114/config")
-    .then((res) => res.json())
-    .then(({ webchat }) =>
-      VdkEdgeWebchat.mount({ ...webchat, mode: "embed", target: "#bp-mount", baseUrl: "https://vdk-viber-runtime-prod.bot.botpress.host", botId: "926a01ce-3e7a-455d-b819-5501f2d02114" })
-    )
-    .then(() => document.getElementById("bp-webchat").classList.add("ready"))
-    .catch((err) => console.log("Chatbot RH Onboarding non chargé :", err));
+  const BOT_URL = "https://vdk-viber-runtime-prod.bot.botpress.host";
+  const BOT_ID = "926a01ce-3e7a-455d-b819-5501f2d02114";
+  let chat = null;        // le chatbot affiché
+  let chatEmail = null;   // e-mail de la personne pour qui il est affiché
+  let config = null;      // configuration Botpress, chargée une seule fois
+
+  async function chargerConfig() {
+    if (config === null) {
+      const res = await fetch(BOT_URL + "/edge/bots/" + BOT_ID + "/config");
+      const data = await res.json();
+      config = data.webchat;
+    }
+    return config;
+  }
+
+  function enleverChatbot() {
+    if (chat !== null && chat.destroy) chat.destroy();
+    chat = null;
+    chatEmail = null;
+    document.getElementById("bp-mount").innerHTML = "";
+  }
+
+  async function majChatbot() {
+    const zone = document.getElementById("bp-webchat");
+    const u = window.lmUtilisateur;
+
+    // Personne de connecté : le chatbot est masqué
+    if (!u) {
+      enleverChatbot();
+      zone.classList.remove("ready");
+      zone.classList.add("locked");
+      return;
+    }
+
+    // Quelqu'un est connecté : on affiche le chatbot pour cette personne
+    zone.classList.remove("locked");
+    if (chat !== null && chatEmail === u.email) return;
+    enleverChatbot();
+    chatEmail = u.email;
+
+    const base = { mode: "embed", target: "#bp-mount", baseUrl: BOT_URL, botId: BOT_ID };
+    try {
+      const webchat = await chargerConfig();
+      try {
+        chat = await VdkEdgeWebchat.mount({
+          ...webchat, ...base,
+          storageKey: "rh-onboarding-" + u.email,
+          welcomeMessage: "Bonjour " + u.prenom + " ! Bienvenue chez Les Miagistes. Je suis RH Onboarding, votre assistant RH. Une question sur votre arrivée, vos démarches ou l'organisation de l'entreprise ?"
+        });
+      } catch (err) {
+        // Si l'accueil personnalisé n'est pas accepté, on affiche le chatbot normal
+        console.log("Accueil personnalisé non accepté :", err);
+        chat = await VdkEdgeWebchat.mount({ ...webchat, ...base });
+      }
+      zone.classList.add("ready");
+    } catch (err) {
+      console.log("Chatbot RH Onboarding non chargé :", err);
+    }
+  }
+
+  window.majChatbot = majChatbot;
+  majChatbot();
 </script>
-</body>)
-     en ciblant le conteneur #bp-webchat de la page Espace RH.
-     ================================================================ -->
 </body>
 </html>
